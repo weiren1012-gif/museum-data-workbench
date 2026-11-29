@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="上传馆藏或文博资源 Excel，按数据集名称分组生成 CSV、JSONL、来源清单和质量报告。"><title>文物数据工作台 · Excel 批量生成</title><link rel="icon" href="data:,"><link rel="stylesheet" href="portal.css"><script defer src="vendor/jszip.min.js"></script><script defer src="batch.js"></script><script defer src="portal.js"></script></head><body>
+<a class="skip" href="#main">跳至上传区</a>
+<header class="mast"><div class="wrap mast-inner"><a class="identity" href="./"><span class="seal" aria-hidden="true">冊</span><span>文物数据工作台</span></a><span class="mast-note">文博资源整理与利用</span></div></header>
+<nav class="nav"><div class="wrap"><a class="current" href="#main">批量生成</a><a href="#guide">填表指南</a><a href="#sources">数据示例</a><a href="workbench.html#work/">逐条复核工作区</a></div></nav>
+<main class="wrap" id="main"><div class="pagetitle"><h1>Excel 批量生成数据集</h1><p>一行填写一条资源，同一数据集填写相同的组名。一次上传多个工作簿，按组生成并自动下载一个 ZIP。</p></div>
+<div class="layout"><section class="box"><div class="sectionhead"><h2>上传资料</h2><a href="sample/blank-template.xlsx" download="文物数据集_空白模板.xlsx">下载空白 Excel 模板</a></div>
+<div class="inside"><div class="drop" id="drop"><span class="sheet-icon" aria-hidden="true">X</span><h3>将 Excel 文件拖到这里</h3><p>支持多选 .xlsx，每批最多 30 个工作簿、10,000 条记录</p>
+<label class="pick" for="books">选择 Excel 并生成</label><input id="books" type="file" multiple accept=".xlsx" class="sr"></div>
+<div class="attachments"><div><strong>附带图像 <small>选填</small></strong><p>需要图文数据集时，先选择图像，再上传 Excel。也可将两者一起拖入。</p></div><label for="photos" class="linebtn">选择图像</label><input id="photos" class="sr" type="file" accept=".jpg,.jpeg,.png,.webp" multiple></div>
+<p class="small" id="imgstate"></p><p class="privacy">文件在当前浏览器内处理。仅上传 Excel 也可生成目录数据集。</p>
+<div id="feedback" role="status" aria-live="polite" hidden></div><div id="output" hidden><a id="again" class="pick">下载本次 ZIP</a><ul id="groups"></ul></div></div></section>
+<section class="box guide" id="guide"><div class="sectionhead"><h2>Excel 怎么填</h2></div><div class="inside"><p>保留第一行表头，从第二行开始填写。下列五列每行必填。</p><dl><dt>数据集名称</dt><dd>分组依据。多张表中同名的组会合并。</dd><dt>资源编号</dt><dd>同组内唯一。带前导零的编号设为文本。</dd><dt>资源名称</dt><dd>填藏品名称、资料题名或数据条目名称。</dd><dt>来源单位</dt><dd>填提供资料的馆、中心或其他单位全称。</dd><dt>来源凭据</dt><dd>填写可回查的原始网址、馆内档案号或清单编号。</dd></dl>
+<details><summary>选填字段与图片要求</summary><p>可加资源类型、藏品标识、年代、材质、内容描述、使用范围和权利依据。其他自定义列也会保留。图像文件列填带扩展名的文件名，参考SHA256 填已知的原图指纹。</p><p>请使用单行表头、纯值和可见工作表。嵌入或粘贴在 Excel 里的图片请另存后选择。单个 Excel 上限 16 MiB，单图 24 MiB，每批合计 120 MiB。</p></details></div></section></div>
+<section class="box example" id="sources"><div class="sectionhead"><h2>两组真实资料的填写示例</h2><a href="sample/two-groups.xlsx" download="信息中心公开目录_两组填写示例.xlsx">下载填写示例</a></div><div class="inside"><p>下表摘取中国文物信息咨询中心两个公开栏目的条目。示例编号由本工作台编排，用于展示如何将四行目录生成两组数据集。</p>
+<div class="scroll"><table><thead><tr><th>数据集名称</th><th>资源编号</th><th>资源名称</th><th>来源凭据</th></tr></thead><tbody>
+<tr><td>国家文物资源大数据库栏目目录</td><td>DB-001</td><td>中国文物事业改革开放30年</td><td><a href="http://www.cchicc.org.cn/art/2011/3/24/art_412_2027.html">原始页面</a></td></tr>
+<tr><td>国家文物资源大数据库栏目目录</td><td>DB-002</td><td>国家海外重点珍贵文物回流工程：五年，两亿五千万元</td><td><a href="http://www.cchicc.org.cn/art/2011/3/24/art_412_2028.html">原始页面</a></td></tr>
+<tr><td>文博信息化栏目目录</td><td>IT-001</td><td>国家文物局文博行业展示监测系统</td><td><a href="http://www.cchicc.org.cn/art/2021/4/25/art_405_36367.html">原始页面</a></td></tr>
+<tr><td>文博信息化栏目目录</td><td>IT-002</td><td>2024年文化遗产保护传承数字化大会暨中国文物学会信息化专业委员会2024年度学术活动在南京成功举办</td><td><a href="http://www.cchicc.org.cn/art/2025/2/26/art_405_37124.html">原始页面</a></td></tr></tbody></table></div>
+<div class="trial"><button id="try" type="button" class="linebtn">用这份示例生成 ZIP</button><span>每组含 CSV、JSONL、来源记录、质量报告、登记草稿及校验清单。</span></div></div></section>
+<p class="more">需要按藏品逐条查看、署名复核及版本管理，可进入<a href="workbench.html#work/">逐条复核工作区</a>。批量生成的材料标记为“待人工复核”。</p></main>
+<footer><div class="wrap">文物数据工作台 · 公开试用　<span>资料参照　<a href="http://www.cchicc.org.cn/">中国文物信息咨询中心</a>　<a href="http://www.ncha.gov.cn/">国家文物局</a></span></div></footer></body></html>

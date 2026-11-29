@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="查看公开馆藏图像的编目、来源、登记准备材料和质量报告，在线试用文物数据工作台。"><title>文物数据工作台</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="./workbench.css"><link rel="stylesheet" href="./public.css"><script defer src="./app.js"></script></head><body>
+<a class="skip" href="#main">跳到正文</a><aside><a class="brand" href="./"><span class="mark" aria-hidden="true">冊</span><span>文物数据工作台<small>馆藏图像与编目</small></span></a>
+<nav aria-label="工作台导航"><a href="./">Excel 批量生成</a><a href="#overview">公开示例</a><a href="#report">登记与质量报告</a><a href="#work/">我的工作区</a><a href="#work/policy">制度依据</a></nav><span class="local">公开演示 · 免登录</span></aside>
+<main id="main"><p id="message" role="status" class="notice" hidden></p><div id="public-view">
+<div class="eyebrow">馆藏图像数据集</div><h1>文物数据工作台</h1>
+<p>从一张馆藏图像，查到它的藏品记录、使用依据和登记材料。</p>
+<div class="hero"><figure><img src="sample/object.jpg" alt="唐代三彩釉陶器全形，腹部饰绿、褐及浅色釉斑。" width="960" height="1280"><figcaption>大都会艺术博物馆 · Public Domain</figcaption></figure>
+<section><div class="eyebrow">公开馆藏示例</div><h2>唐代三彩釉陶器</h2><p class="subtitle" lang="en">Amphora</p><dl class="facts"><dt>馆藏号</dt><dd>1997.1.2</dd><dt>年代</dt><dd>唐代，7 世纪晚期</dd><dt>材质</dt><dd>三彩釉陶</dd><dt>图像编号</dt><dd>MET_39524_01</dd></dl>
+<div class="actions"><a class="btn" href="#work/">进入工作台</a><a class="btn outline" href="#report">查看示例报告</a></div><p class="note">访客可新建数据集、导入目录和图像、复核并出包。试用资料保存在当前浏览器。</p></section></div>
+<section id="report"><header class="section"><div><div class="eyebrow">修订 3 · 公开样本演示</div><h2>登记材料与质量报告</h2></div><a class="btn outline" href="sample/museum-dataset-v3.zip" download="唐三彩公开示例_v3.zip">下载示例数据包</a></header>
+<div class="stats"><div>藏品<strong>1 件</strong></div><div>图像<strong>1 张</strong></div><div>参考指纹相符<strong>1 条</strong></div><div>登记状态<strong class="state">未提交</strong></div></div>
+<div class="panel"><dl class="readout"><dt>数据名称</dt><dd>唐代三彩器图像与编目（公开馆藏示例）</dd><dt>数据来源</dt><dd>大都会艺术博物馆公开藏品页及开放获取政策。<a href="https://www.metmuseum.org/art/collection/search/39524">馆藏原始记录</a> · <a href="https://www.metmuseum.org/hubs/open-access">馆方开放政策</a></dd><dt>复核结果</dt><dd>藏品号、年代、材质已对照馆方资料。输入图像与教学核查清单的 SHA-256 相符。</dd><dt>实际数据量</dt><dd>输入图像 915,387 字节，加工图像 96,926 字节。</dd><dt>整包 SHA-256</dt><dd><code>2b7e9fc5241ad91d4dcb05d1d0767a7afae7f844a6b3fd472cd06f3aca31ad44</code></dd></dl>
+<a href="sample/registration.json" download>下载登记草稿</a>　<a href="sample/quality.json" download>下载质量报告</a></div></section>
+<section id="inputs" class="panel"><h2>用同一件藏品试做</h2><p>下载目录和图像，进入“我的工作区”新建数据集，即可体验导入、复核和出包。</p><a href="sample/catalog.csv" download="唐三彩示例目录.csv">示例目录 CSV</a>　<a href="sample/MET_39524_01.jpg" download="MET_39524_01.jpg">示例图像 JPG</a></section></div>
+<div id="work-area" hidden></div></main></body></html>
