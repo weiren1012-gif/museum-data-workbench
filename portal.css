@@ -9,7 +9,7 @@
 .partners a { text-decoration:none; }
 .partners a:focus-visible { outline:2px solid var(--red); outline-offset:3px; }
 .partner-name { display:block; color:#173e70; font-weight:600; font-size:14px; line-height:1.5; }
-.partners a + a { border-left:1px solid #ddd6cc; padding-left:12px; }
+.partners > :nth-child(n+3) { border-left:1px solid #ddd6cc; padding-left:12px; }
 .center-lockup img { display:block; width:100%; height:auto; border-radius:2px; }
 .base-lockup { display:flex; align-items:center; gap:8px; color:#173e70; }
 .base-lockup img { width:49px; height:auto; flex:none; }
@@ -44,9 +44,9 @@
 }
 @media (max-width:760px) {
   .partners { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 14px; }
-  .partners a { display:flex; align-items:center; min-height:41px; }
-  .partners a + a { padding-left:0; border:0; }
-  .partners .partner-name { font-size:13px; display:block; align-content:center; }
+  .partners > :not(.partners-label) { display:flex; align-items:center; min-height:41px; }
+  .partners > :nth-child(n+3) { padding-left:0; border:0; }
+  .partners > .partner-name { font-size:13px; display:block; align-content:center; }
   .partners-label { grid-column:1/-1; font-size:12px; }
   .center-lockup img { width:100%; max-width:150px; }
   .base-lockup { gap:5px; padding-left:8px; } .base-lockup img { width:33px; }
@@ -56,7 +56,5 @@
   .nav a { padding-inline:11px; } .section-lettering { height:19px; }
 }
 
-#guowenxuan { margin-bottom:28px; }
-.company-copy p { max-width:64em; }
-.company-links { display:flex; flex-wrap:wrap; gap:5px 24px; padding:0; margin:0; list-style:none; font-size:14px; }
+main.wrap { padding-bottom:28px; }
 @media(max-width:550px) { .nav a { padding-inline:8px; } }
